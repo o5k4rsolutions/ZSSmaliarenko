@@ -18,6 +18,22 @@ body{
   margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text);
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
+body.contrast{--bg:#000; --card:#111; --text:#fff; --muted:#ddd; --border:#555; --navy:#ffe14d; --navy-dark:#000; --gold:#ffe14d;}
+body.contrast header, body.contrast body::before{background:#000 !important; border-color:#555 !important;}
+body.contrast .icon-links a img{background:#fff;}
+body.contrast .search-box{background:#000; border-color:#ffe14d;}
+body.contrast .search-box input{color:#fff;}
+body.fs-lg{font-size:18px;}
+body.fs-xl{font-size:20px;}
+
+.a11y-bar{background:var(--navy-dark); color:#dbe3f2; font-size:12.5px; padding:6px 24px; display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap;}
+.a11y-bar button{background:transparent; border:1px solid #475a7f; color:#dbe3f2; border-radius:6px; padding:3px 9px; font-size:12px; cursor:pointer;}
+.a11y-bar button:hover{background:#1d3056;}
+.a11y-bar .sep{width:1px; height:14px; background:#475a7f;}
+.skip-link{
+  position:absolute; left:-999px; top:0; background:var(--navy); color:#fff; padding:10px 18px; z-index:100; border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:#ffffff;}
 header{
   position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:#ffffff;
@@ -82,9 +98,14 @@ section{padding:70px 24px; max-width:1100px; margin:0 auto;}
 }
 .btn:hover{background:var(--gold); transform:translateY(-2px);}
 
-footer{background:var(--navy-dark); color:#cfd7e8; padding:34px 24px; text-align:center; font-size:14px;}
+footer{background:var(--navy-dark); color:#cfd7e8; padding:40px 24px 20px; font-size:14px;}
 footer a{color:#e9c877; text-decoration:none;}
 footer a:hover{text-decoration:underline;}
+footer h4{color:#fff; font-size:15px; margin:0 0 12px;}
+footer p{line-height:1.8; margin:0; color:#b8c3da;}
+.footer-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:28px; max-width:1100px; margin:0 auto 28px; text-align:left;}
+.footer-bottom{max-width:1100px; margin:0 auto; border-top:1px solid #2c3c5e; padding-top:18px; text-align:center;}
+.footer-bottom p{color:#9fb0cc;}
 
 @media (max-width:640px){
   header{flex-wrap:wrap;}
@@ -93,13 +114,26 @@ footer a:hover{text-decoration:underline;}
 </style>
 </head>
 <body>
+<a href="#hero" class="skip-link">Przejdź do treści głównej</a>
+
+<div class="a11y-bar">
+  <span>Dostępność:</span>
+  <button type="button" id="fsDec" aria-label="Zmniejsz czcionkę">A-</button>
+  <button type="button" id="fsReset" aria-label="Domyślny rozmiar czcionki">A</button>
+  <button type="button" id="fsInc" aria-label="Powiększ czcionkę">A+</button>
+  <span class="sep"></span>
+  <button type="button" id="contrastToggle" aria-label="Przełącz wysoki kontrast">Wysoki kontrast</button>
+  <span class="sep"></span>
+  <a href="/deklaracja-dostepnosci" style="color:#dbe3f2;">Deklaracja dostępności</a>
+  <a href="#" style="color:#dbe3f2;">BIP</a>
+</div>
 
 <header>
   <div class="logo-wrap">
     <img src="https://zssmaliarenko.pl/public/themes/logo-pelne-przezroczyste.svg" alt="Logo Zespołu Szkół Specjalnych im. Oleny Maliarenko">
   </div>
-  <form class="search-box" id="searchForm" role="search">
-    <input type="text" id="searchInput" placeholder="Szukaj na stronie...">
+  <form class="search-box" id="searchForm" role="search" action="/szukaj" method="get">
+    <input type="text" id="searchInput" name="q" placeholder="Szukaj na stronie zssmaliarenko.pl..." autocomplete="off">
     <button type="submit" aria-label="Szukaj">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
@@ -111,7 +145,6 @@ footer a:hover{text-decoration:underline;}
 </header>
 
 <nav class="cat-bar" aria-label="Kategorie">
-  <a href="/o-szkole">O szkole</a>
   <a href="/podstawowa">Szkoła Podstawowa</a>
   <a href="/branzowa">Szkoła Branżowa</a>
   <a href="/aktualnosci">Aktualności</a>
@@ -120,7 +153,7 @@ footer a:hover{text-decoration:underline;}
   <a href="/kontakt">Kontakt</a>
 </nav>
 
-<div class="hero" id="hero">
+<div class="hero" id="hero" tabindex="-1">
   <img src="https://zssmaliarenko.pl/public/files/Szkoladron.jpeg" alt="Widok szkoły z drona">
   <div class="hero-overlay"></div>
   <div class="hero-title">Nasze placówki:</div>
@@ -210,8 +243,24 @@ footer a:hover{text-decoration:underline;}
 </section>
 
 <footer>
-  <p>&copy; <span id="year"></span> Zespół Szkół Specjalnych im. Oleny Maliarenko w Warszawie</p>
-  <p>Stronę wykonała firma <a href="#" target="_blank" rel="noopener">RAKSO</a></p>
+  <div class="footer-grid">
+    <div>
+      <h4>Zespół Szkół Specjalnych<br>im. Oleny Maliarenko</h4>
+      <p>ul. Przykładowa 1, 00-000 Warszawa<br>tel. 22 000 00 00<br>sekretariat@zssmaliarenko.pl</p>
+    </div>
+    <div>
+      <h4>Szybkie linki</h4>
+      <p><a href="/podstawowa">Szkoła Podstawowa</a><br><a href="/branzowa">Szkoła Branżowa</a><br><a href="/rekrutacja">Rekrutacja</a><br><a href="/kontakt">Kontakt</a></p>
+    </div>
+    <div>
+      <h4>Dokumenty</h4>
+      <p><a href="#">BIP</a><br><a href="/deklaracja-dostepnosci">Deklaracja dostępności</a><br><a href="#">Polityka prywatności</a><br><a href="/mapa-strony">Mapa strony</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Zespół Szkół Specjalnych im. Oleny Maliarenko w Warszawie</p>
+    <p>Stronę wykonała firma <a href="#" target="_blank" rel="noopener">RAKSO</a></p>
+  </div>
 </footer>
 
 <script>
@@ -229,25 +278,19 @@ const io = new IntersectionObserver((entries)=>{
 },{threshold:0.15});
 reveals.forEach(el=>io.observe(el));
 
-document.getElementById('searchForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const q = document.getElementById('searchInput').value.trim().toLowerCase();
-  if(!q) return;
-  const nodes = document.querySelectorAll('h2, h3, p, a');
-  let found = null;
-  for(const n of nodes){
-    if(n.textContent.toLowerCase().includes(q)){ found = n; break; }
-  }
-  if(found){
-    found.scrollIntoView({behavior:'smooth', block:'center'});
-    found.style.transition = 'background .3s ease';
-    const old = found.style.backgroundColor;
-    found.style.backgroundColor = 'rgba(201,162,75,.35)';
-    setTimeout(()=>{ found.style.backgroundColor = old; }, 1500);
-  } else {
-    alert('Nie znaleziono wyników dla: "' + q + '"');
-  }
-});
+// Wyszukiwarka wysyła zapytanie GET do /szukaj?q=... — przeszukuje strony całej domeny, nie tylko bieżącą podstronę.
+
+// Pasek dostępności: rozmiar czcionki i wysoki kontrast
+const sizes = ['', 'fs-lg', 'fs-xl'];
+let sizeIdx = 0;
+function applySize(){
+  document.body.classList.remove('fs-lg','fs-xl');
+  if(sizes[sizeIdx]) document.body.classList.add(sizes[sizeIdx]);
+}
+document.getElementById('fsInc').addEventListener('click', ()=>{ sizeIdx = Math.min(sizeIdx+1, sizes.length-1); applySize(); });
+document.getElementById('fsDec').addEventListener('click', ()=>{ sizeIdx = Math.max(sizeIdx-1, 0); applySize(); });
+document.getElementById('fsReset').addEventListener('click', ()=>{ sizeIdx = 0; applySize(); });
+document.getElementById('contrastToggle').addEventListener('click', ()=>{ document.body.classList.toggle('contrast'); });
 </script>
 </body>
 </html>
