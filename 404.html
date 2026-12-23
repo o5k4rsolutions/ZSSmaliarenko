@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Błąd 404 – strona nie znaleziona | Zespół Szkół Specjalnych im. Oleny Maliarenko</title>
+<meta name="claude:search" content="Strona błędu 404 Zespołu Szkół Specjalnych im. Oleny Maliarenko w Warszawie — informuje, że podstrona nie istnieje, i prowadzi z powrotem na stronę główną lub do wyszukiwarki.">
+<style>
+:root{
+  --navy:#1b3a66; --navy-dark:#102240; --gold:#c9a24b; --bg:#f6f7fb; --card:#ffffff;
+  --text:#1c2430; --muted:#5b6472; --border:#e2e6ee;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{
+  margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text);
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  min-height:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:#ffffff;}
+
+.a11y-bar{background:var(--navy-dark); color:#dbe3f2; font-size:12.5px; padding:6px 24px; display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap;}
+.a11y-bar a{color:#dbe3f2; text-decoration:none;}
+
+header{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:#ffffff;
+  display:flex; align-items:center; padding:10px 24px;
+  box-shadow:0 2px 12px rgba(20,30,60,.08); border-bottom:1px solid var(--border);
+}
+header img{height:76px}
+
+.wrap{
+  min-height:70vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:60px 24px;
+}
+.code{
+  font-size:clamp(70px,16vw,140px); font-weight:800; color:var(--navy); line-height:1; letter-spacing:4px;
+  opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease;
+}
+.code.show{opacity:1; transform:translateY(0);}
+.icon-wrap{margin-bottom:10px; opacity:0; transform:scale(.8); transition:opacity .7s ease .15s, transform .7s ease .15s;}
+.icon-wrap.show{opacity:1; transform:scale(1);}
+.icon-wrap svg{width:90px; height:90px; stroke:var(--gold); fill:none; stroke-width:1.5;}
+h1{font-size:clamp(20px,3vw,28px); color:var(--navy); margin:10px 0 6px; opacity:0; transform:translateY(20px); transition:opacity .7s ease .25s, transform .7s ease .25s;}
+h1.show{opacity:1; transform:translateY(0);}
+p.desc{color:var(--muted); max-width:480px; margin:0 0 28px; opacity:0; transform:translateY(20px); transition:opacity .7s ease .35s, transform .7s ease .35s;}
+p.desc.show{opacity:1; transform:translateY(0);}
+
+.actions{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; opacity:0; transform:translateY(20px); transition:opacity .7s ease .45s, transform .7s ease .45s;}
+.actions.show{opacity:1; transform:translateY(0);}
+.btn{
+  display:inline-block; text-decoration:none; padding:12px 26px; border-radius:30px; font-weight:600; font-size:14px;
+  transition:background .2s ease, transform .2s ease;
+}
+.btn-primary{background:var(--navy); color:#fff;}
+.btn-primary:hover{background:var(--gold); transform:translateY(-2px);}
+.btn-outline{background:transparent; color:var(--navy); border:1.5px solid var(--navy);}
+.btn-outline:hover{background:var(--navy); color:#fff; transform:translateY(-2px);}
+
+.search-box{
+  display:flex; align-items:center; background:#fff; border:1px solid var(--border); border-radius:30px;
+  padding:6px 6px 6px 18px; max-width:420px; margin:36px auto 0;
+  opacity:0; transform:translateY(20px); transition:opacity .7s ease .55s, transform .7s ease .55s;
+}
+.search-box.show{opacity:1; transform:translateY(0);}
+.search-box input{border:none; outline:none; flex:1; font-size:15px; padding:8px 4px; background:transparent; color:#1c2430}
+.search-box button{border:none; background:var(--navy); color:#fff; border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; cursor:pointer;}
+.search-box button svg{width:18px; height:18px;}
+
+footer{background:var(--navy-dark); color:#9fb0cc; padding:20px 24px; text-align:center; font-size:13px;}
+footer a{color:#e9c877; text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="a11y-bar">
+  <a href="/deklaracja-dostepnosci">Deklaracja dostępności</a>
+  <a href="#">BIP</a>
+</div>
+
+<header>
+  <img src="https://zssmaliarenko.pl/public/themes/logo-pelne-przezroczyste.svg" alt="Logo Zespołu Szkół Specjalnych im. Oleny Maliarenko">
+</header>
+
+<div class="wrap">
+  <div class="icon-wrap" id="ic">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke-linecap="round"/><line x1="8.5" y1="11" x2="13.5" y2="11" stroke-linecap="round"/></svg>
+  </div>
+  <div class="code" id="code">404</div>
+  <h1 id="h1">Ups! Nie znaleźliśmy takiej strony</h1>
+  <p class="desc" id="desc">Strona, której szukasz, mogła zostać usunięta, przeniesiona albo nigdy nie istniała. Sprawdź adres albo skorzystaj z poniższych opcji.</p>
+
+  <div class="actions" id="act">
+    <a class="btn btn-primary" href="/">Wróć na stronę główną</a>
+    <a class="btn btn-outline" href="/kontakt">Skontaktuj się z nami</a>
+  </div>
+
+  <form class="search-box" id="searchBox" action="/szukaj" method="get">
+    <input type="text" name="q" placeholder="Szukaj na stronie zssmaliarenko.pl..." autocomplete="off">
+    <button type="submit" aria-label="Szukaj">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+</div>
+
+<footer>
+  <p>&copy; <span id="year"></span> Zespół Szkół Specjalnych im. Oleny Maliarenko w Warszawie — strona wykonana przez <a href="#">RAKSO</a></p>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+window.addEventListener('load', ()=>{
+  ['ic','code','h1','desc','act'].forEach(id=>document.getElementById(id).classList.add('show'));
+  document.getElementById('searchBox').classList.add('show');
+});
+</script>
+</body>
+</html>
