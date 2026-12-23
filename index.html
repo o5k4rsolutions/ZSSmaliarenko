@@ -11,37 +11,30 @@
   --text:#1c2430; --muted:#5b6472; --border:#e2e6ee;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e1420; --card:#161d2c; --text:#e9edf5; --muted:#9aa4b5; --border:#262f42;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0e1420; --card:#161d2c; --text:#e9edf5; --muted:#9aa4b5; --border:#262f42;
-  color-scheme: dark;
-}
+/* Motyw zawsze jasny — brak wariantu ciemnego, niezależnie od ustawień systemowych */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
 body{
   margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text);
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--navy-dark);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:#ffffff;}
 header{
-  position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:var(--navy-dark);
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:#ffffff;
   display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 24px;
-  box-shadow:0 2px 12px rgba(0,0,0,.25);
+  box-shadow:0 2px 12px rgba(20,30,60,.08); border-bottom:1px solid var(--border);
 }
 .logo-wrap{display:flex; align-items:center; gap:10px}
-.logo-wrap img{height:48px}
-.search-box{display:flex; align-items:center; background:#fff; border-radius:30px; padding:4px 6px 4px 16px; max-width:360px; flex:1}
+.logo-wrap img{height:76px}
+.search-box{display:flex; align-items:center; background:var(--bg); border:1px solid var(--border); border-radius:30px; padding:4px 6px 4px 16px; max-width:360px; flex:1}
 .search-box input{border:none; outline:none; flex:1; font-size:15px; padding:6px 4px; background:transparent; color:#1c2430}
-.search-box button{border:none; background:var(--navy); color:#fff; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer}
+.search-box button{border:none; background:var(--navy); color:#fff; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;}
+.search-box button svg{width:17px; height:17px; stroke:#fff;}
 .icon-links{display:flex; gap:10px}
-.icon-links a img{height:34px; border-radius:6px; background:#fff; padding:3px}
-.cat-bar{background:var(--card); text-align:center; padding:12px; font-weight:600; color:var(--navy); border-bottom:1px solid var(--border);}
-:root[data-theme="dark"] .cat-bar, @media (prefers-color-scheme:dark){ .cat-bar{color:#c9d3e8} }
+.icon-links a img{height:38px; border-radius:6px; background:#fff; padding:3px; border:1px solid var(--border);}
+.cat-bar{background:var(--navy); text-align:center; padding:0; border-bottom:1px solid var(--border); display:flex; justify-content:center; flex-wrap:wrap;}
+.cat-bar a{color:#fff; text-decoration:none; font-weight:600; font-size:14.5px; padding:14px 20px; transition:background .2s ease;}
+.cat-bar a:hover{background:rgba(255,255,255,.12);}
 
 .hero{position:relative; height:80vh; min-height:420px; overflow:hidden;}
 .hero img{width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 1.2s ease;}
@@ -68,8 +61,6 @@ section{padding:70px 24px; max-width:1100px; margin:0 auto;}
 .reveal.show{opacity:1; transform:translateY(0);}
 
 .section-title{font-size:clamp(22px,3vw,30px); color:var(--navy); font-weight:700; margin-bottom:10px; text-align:center;}
-:root[data-theme="dark"] .section-title{color:#9db6e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .section-title{color:#9db6e0}}
 .section-sub{text-align:center; color:var(--muted); max-width:650px; margin:0 auto 40px;}
 
 .cards-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;}
@@ -79,9 +70,12 @@ section{padding:70px 24px; max-width:1100px; margin:0 auto;}
 }
 .info-card img{height:56px; margin-bottom:14px;}
 .info-card h3{margin:0 0 8px; color:var(--navy); font-size:18px;}
-:root[data-theme="dark"] .info-card h3{color:#9db6e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .info-card h3{color:#9db6e0}}
 .info-card p{color:var(--muted); font-size:14px; margin:0 0 16px;}
+.icon-circle{
+  width:64px; height:64px; margin:0 auto 14px; border-radius:50%; background:#eef2fb;
+  display:flex; align-items:center; justify-content:center;
+}
+.icon-circle svg{width:30px; height:30px; stroke:var(--navy); fill:none; stroke-width:1.8;}
 .btn{
   display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 22px;
   border-radius:30px; font-weight:600; font-size:14px; transition:background .2s ease, transform .2s ease;
@@ -102,11 +96,13 @@ footer a:hover{text-decoration:underline;}
 
 <header>
   <div class="logo-wrap">
-    <img src="https://zssmaliarenko.pl/public/themes/logo-pelne.svg" alt="Logo Zespołu Szkół Specjalnych im. Oleny Maliarenko">
+    <img src="https://zssmaliarenko.pl/public/themes/logo-pelne-przezroczyste.svg" alt="Logo Zespołu Szkół Specjalnych im. Oleny Maliarenko">
   </div>
   <form class="search-box" id="searchForm" role="search">
     <input type="text" id="searchInput" placeholder="Szukaj na stronie...">
-    <button type="submit" aria-label="Szukaj">&#128269;</button>
+    <button type="submit" aria-label="Szukaj">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
   </form>
   <div class="icon-links">
     <a href="#" title="BIP"><img src="https://zssmaliarenko.pl/public/files/Bip.png" alt="BIP"></a>
@@ -114,7 +110,15 @@ footer a:hover{text-decoration:underline;}
   </div>
 </header>
 
-<div class="cat-bar">tutaj będą kategorie</div>
+<nav class="cat-bar" aria-label="Kategorie">
+  <a href="/o-szkole">O szkole</a>
+  <a href="/podstawowa">Szkoła Podstawowa</a>
+  <a href="/branzowa">Szkoła Branżowa</a>
+  <a href="/aktualnosci">Aktualności</a>
+  <a href="/galeria">Galeria</a>
+  <a href="/rekrutacja">Rekrutacja</a>
+  <a href="/kontakt">Kontakt</a>
+</nav>
 
 <div class="hero" id="hero">
   <img src="https://zssmaliarenko.pl/public/files/Szkoladron.jpeg" alt="Widok szkoły z drona">
@@ -157,6 +161,50 @@ footer a:hover{text-decoration:underline;}
       <h3>Dziennik elektroniczny Minerva</h3>
       <p>Oceny, frekwencja i plan zajęć w jednym miejscu.</p>
       <a class="btn" href="https://dziennik-minerva.pages.dev/dziennik/">Otwórz dziennik</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title reveal">Dlaczego warto nas wybrać</h2>
+  <p class="section-sub reveal">Łączymy troskę, doświadczenie i nowoczesne podejście do edukacji specjalnej.</p>
+  <div class="cards-grid">
+    <div class="info-card reveal">
+      <div class="icon-circle"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.7 8.9 2.6 5 6 5c2 0 3.3 1.1 4 2.2.7-1.1 2-2.2 4-2.2 3.4 0 5.3 3.9 3.5 7.5C19 16.65 12 21 12 21z" stroke-linejoin="round"/></svg></div>
+      <h3>Indywidualne podejście</h3>
+      <p>Każdy uczeń objęty jest wsparciem dopasowanym do jego potrzeb rozwojowych.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" stroke-linecap="round"/></svg></div>
+      <h3>Doświadczona kadra</h3>
+      <p>Wykwalifikowani nauczyciele i specjaliści wspierający rozwój dzieci i młodzieży.</p>
+    </div>
+    <div class="info-card reveal">
+      <div class="icon-circle"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v4M16 4v4" stroke-linecap="round"/></svg></div>
+      <h3>Bogata oferta zajęć</h3>
+      <p>Zajęcia dydaktyczne, rewalidacyjne, terapeutyczne i rozwijające zainteresowania.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title reveal">Aktualności</h2>
+  <p class="section-sub reveal">Najnowsze wydarzenia i informacje ze szkoły.</p>
+  <div class="cards-grid">
+    <div class="info-card reveal">
+      <h3>Rozpoczęcie roku szkolnego</h3>
+      <p>Zapraszamy uczniów i rodziców na uroczyste rozpoczęcie nowego roku szkolnego.</p>
+      <a class="btn" href="/aktualnosci">Czytaj więcej</a>
+    </div>
+    <div class="info-card reveal">
+      <h3>Dzień otwarty szkoły</h3>
+      <p>Zapraszamy do odwiedzenia naszej placówki i poznania oferty edukacyjnej.</p>
+      <a class="btn" href="/aktualnosci">Czytaj więcej</a>
+    </div>
+    <div class="info-card reveal">
+      <h3>Rekrutacja na nowy rok</h3>
+      <p>Sprawdź zasady naboru do Szkoły Podstawowej i Szkoły Branżowej.</p>
+      <a class="btn" href="/rekrutacja">Czytaj więcej</a>
     </div>
   </div>
 </section>
