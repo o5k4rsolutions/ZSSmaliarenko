@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zespół Szkół Specjalnych im. Oleny Maliarenko w Warszawie</title>
+<meta name="claude:search" content="Strona główna Zespołu Szkół Specjalnych im. Oleny Maliarenko w Warszawie. Pokazuje dwie placówki (Specjalną Szkołę Podstawową nr 220769 i Specjalną Szkołę Branżową im. Edyty Górniak), zdjęcie szkoły z drona, linki do BIP i dziennika Minerva, wyszukiwarkę oraz animacje przy przewijaniu. Stopka z wykonawcą RAKSO.">
+<style>
+:root{
+  --navy:#1b3a66; --navy-dark:#102240; --gold:#c9a24b; --bg:#f6f7fb; --card:#ffffff;
+  --text:#1c2430; --muted:#5b6472; --border:#e2e6ee;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1420; --card:#161d2c; --text:#e9edf5; --muted:#9aa4b5; --border:#262f42;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1420; --card:#161d2c; --text:#e9edf5; --muted:#9aa4b5; --border:#262f42;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+body{
+  margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text);
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--navy-dark);}
+header{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:var(--navy-dark);
+  display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 24px;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.logo-wrap{display:flex; align-items:center; gap:10px}
+.logo-wrap img{height:48px}
+.search-box{display:flex; align-items:center; background:#fff; border-radius:30px; padding:4px 6px 4px 16px; max-width:360px; flex:1}
+.search-box input{border:none; outline:none; flex:1; font-size:15px; padding:6px 4px; background:transparent; color:#1c2430}
+.search-box button{border:none; background:var(--navy); color:#fff; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer}
+.icon-links{display:flex; gap:10px}
+.icon-links a img{height:34px; border-radius:6px; background:#fff; padding:3px}
+.cat-bar{background:var(--card); text-align:center; padding:12px; font-weight:600; color:var(--navy); border-bottom:1px solid var(--border);}
+:root[data-theme="dark"] .cat-bar, @media (prefers-color-scheme:dark){ .cat-bar{color:#c9d3e8} }
+
+.hero{position:relative; height:80vh; min-height:420px; overflow:hidden;}
+.hero img{width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 1.2s ease;}
+.hero.loaded img{transform:scale(1);}
+.hero-overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,20,40,.15), rgba(10,20,40,.55));}
+.hero-title{
+  position:absolute; top:28%; left:50%; transform:translate(-50%,0);
+  background:rgba(255,255,255,.92); color:var(--navy); padding:18px 36px; border-radius:14px;
+  font-size:clamp(20px,3vw,30px); font-weight:700; text-align:center; opacity:0; transition:opacity .8s ease, transform .8s ease;
+}
+.hero.loaded .hero-title{opacity:1; transform:translate(-50%,-6px);}
+.hero-cards{position:absolute; bottom:0; left:0; right:0; display:flex; flex-wrap:wrap;}
+.hero-card{
+  flex:1 1 300px; background:rgba(255,255,255,.95); color:var(--navy); text-align:center; padding:22px 18px;
+  font-size:clamp(16px,2vw,21px); font-weight:700; text-decoration:none; opacity:0; transform:translateY(30px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.hero.loaded .hero-card{opacity:1; transform:translateY(0);}
+.hero.loaded .hero-card:nth-child(2){transition-delay:.15s;}
+.hero-card:hover{background:#fff;}
+
+section{padding:70px 24px; max-width:1100px; margin:0 auto;}
+.reveal{opacity:0; transform:translateY(40px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.show{opacity:1; transform:translateY(0);}
+
+.section-title{font-size:clamp(22px,3vw,30px); color:var(--navy); font-weight:700; margin-bottom:10px; text-align:center;}
+:root[data-theme="dark"] .section-title{color:#9db6e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .section-title{color:#9db6e0}}
+.section-sub{text-align:center; color:var(--muted); max-width:650px; margin:0 auto 40px;}
+
+.cards-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;}
+.info-card{
+  background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px;
+  text-align:center; box-shadow:0 4px 18px rgba(20,30,60,.06);
+}
+.info-card img{height:56px; margin-bottom:14px;}
+.info-card h3{margin:0 0 8px; color:var(--navy); font-size:18px;}
+:root[data-theme="dark"] .info-card h3{color:#9db6e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .info-card h3{color:#9db6e0}}
+.info-card p{color:var(--muted); font-size:14px; margin:0 0 16px;}
+.btn{
+  display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:10px 22px;
+  border-radius:30px; font-weight:600; font-size:14px; transition:background .2s ease, transform .2s ease;
+}
+.btn:hover{background:var(--gold); transform:translateY(-2px);}
+
+footer{background:var(--navy-dark); color:#cfd7e8; padding:34px 24px; text-align:center; font-size:14px;}
+footer a{color:#e9c877; text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+@media (max-width:640px){
+  header{flex-wrap:wrap;}
+  .search-box{order:3; max-width:100%; width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <img src="https://zssmaliarenko.pl/public/themes/logo-pelne-przezroczyste.svg" alt="Logo Zespołu Szkół Specjalnych im. Oleny Maliarenko">
+  </div>
+  <form class="search-box" id="searchForm" role="search">
+    <input type="text" id="searchInput" placeholder="Szukaj na stronie...">
+    <button type="submit" aria-label="Szukaj">&#128269;</button>
+  </form>
+  <div class="icon-links">
+    <a href="#" title="BIP"><img src="https://zssmaliarenko.pl/public/files/Bip.png" alt="BIP"></a>
+    <a href="https://dziennik-minerva.pages.dev/dziennik/" title="Dziennik Minerva"><img src="https://zssmaliarenko.pl/public/files/Minerva.png" alt="Dziennik Minerva"></a>
+  </div>
+</header>
+
+<div class="cat-bar">tutaj będą kategorie</div>
+
+<div class="hero" id="hero">
+  <img src="https://zssmaliarenko.pl/public/files/Szkoladron.jpeg" alt="Widok szkoły z drona">
+  <div class="hero-overlay"></div>
+  <div class="hero-title">Nasze placówki:</div>
+  <div class="hero-cards">
+    <a href="#podstawowa" class="hero-card">Specjalna Szkoła Podstawowa nr. 220769</a>
+    <a href="#branzowa" class="hero-card">Specjalna Szkoła Branżowa im. Edyty Górniak</a>
+  </div>
+</div>
+
+<section id="o-nas">
+  <h2 class="section-title reveal">O Zespole Szkół</h2>
+  <p class="section-sub reveal">Zespół Szkół Specjalnych im. Oleny Maliarenko w Warszawie tworzy przyjazne i bezpieczne środowisko edukacyjne, dostosowane do indywidualnych potrzeb każdego ucznia.</p>
+  <div class="cards-grid">
+    <div class="info-card reveal" id="podstawowa">
+      <h3>Specjalna Szkoła Podstawowa nr 220769</h3>
+      <p>Edukacja na poziomie podstawowym, dostosowana do indywidualnych możliwości uczniów.</p>
+      <a class="btn" href="#">Zobacz więcej</a>
+    </div>
+    <div class="info-card reveal" id="branzowa">
+      <h3>Specjalna Szkoła Branżowa im. Edyty Górniak</h3>
+      <p>Kształcenie zawodowe przygotowujące uczniów do samodzielnego życia i pracy.</p>
+      <a class="btn" href="#">Zobacz więcej</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title reveal">Przydatne odnośniki</h2>
+  <div class="cards-grid">
+    <div class="info-card reveal">
+      <img src="https://zssmaliarenko.pl/public/files/Bip.png" alt="BIP">
+      <h3>Biuletyn Informacji Publicznej</h3>
+      <p>Informacje publiczne dotyczące funkcjonowania naszej placówki.</p>
+      <a class="btn" href="#">Przejdź do BIP</a>
+    </div>
+    <div class="info-card reveal">
+      <img src="https://zssmaliarenko.pl/public/files/Minerva.png" alt="Dziennik Minerva">
+      <h3>Dziennik elektroniczny Minerva</h3>
+      <p>Oceny, frekwencja i plan zajęć w jednym miejscu.</p>
+      <a class="btn" href="https://dziennik-minerva.pages.dev/dziennik/">Otwórz dziennik</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> Zespół Szkół Specjalnych im. Oleny Maliarenko w Warszawie</p>
+  <p>Stronę wykonała firma <a href="#" target="_blank" rel="noopener">RAKSO</a></p>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+window.addEventListener('load', ()=>{
+  document.getElementById('hero').classList.add('loaded');
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+  });
+},{threshold:0.15});
+reveals.forEach(el=>io.observe(el));
+
+document.getElementById('searchForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q) return;
+  const nodes = document.querySelectorAll('h2, h3, p, a');
+  let found = null;
+  for(const n of nodes){
+    if(n.textContent.toLowerCase().includes(q)){ found = n; break; }
+  }
+  if(found){
+    found.scrollIntoView({behavior:'smooth', block:'center'});
+    found.style.transition = 'background .3s ease';
+    const old = found.style.backgroundColor;
+    found.style.backgroundColor = 'rgba(201,162,75,.35)';
+    setTimeout(()=>{ found.style.backgroundColor = old; }, 1500);
+  } else {
+    alert('Nie znaleziono wyników dla: "' + q + '"');
+  }
+});
+</script>
+</body>
+</html>
