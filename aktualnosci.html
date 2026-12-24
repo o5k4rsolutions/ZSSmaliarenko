@@ -11,9 +11,8 @@
   --text:#1c2430; --muted:#5b6472; --border:#e2e6ee;
   color-scheme: light;
 }
-/* Motyw zawsze jasny — brak wariantu ciemnego, niezależnie od ustawień systemowych */
 *{box-sizing:border-box}
-/* Rozmiar czcionki sterowany jest przez font-size na <html> (rem), żeby przyciski A-/A/A+ realnie skalowały cały tekst */
+
 html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px); font-size:16px;}
 body{
   margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text);
@@ -236,9 +235,6 @@ const io = new IntersectionObserver((entries)=>{
 },{threshold:0.15});
 reveals.forEach(el=>io.observe(el));
 
-// Wyszukiwarka wysyła zapytanie GET do /szukaj?q=... — przeszukuje strony całej domeny, nie tylko bieżącą podstronę.
-
-// Pasek dostępności: rozmiar czcionki (skaluje font-size na <html>, więc działa na cały tekst zapisany w rem) i wysoki kontrast
 const fontSizes = [16, 18, 20, 22];
 let sizeIdx = 0;
 try{
@@ -261,7 +257,7 @@ document.getElementById('contrastToggle').addEventListener('click', ()=>{
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const SB_URL='WKLEJ_URL_PROJEKTU', SB_KEY='WKLEJ_KLUCZ_ANON';
+const SB_URL='https://ofpjkkibjnsrianvstqq.supabase.co', SB_KEY='sb_publishable_p6HtAGXqKL9g57otnnh5aA_URVijtNg';
 const sb=SB_URL.startsWith('http')?supabase.createClient(SB_URL,SB_KEY):null;
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const data_pl=d=>new Date(d).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
